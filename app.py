@@ -1,6 +1,6 @@
-from dotenv import load_dotenv  # to load all the env variables (like api keys) into the program
+# from dotenv import load_dotenv  # to load all the env variables (like api keys) into the program
 
-load_dotenv()
+# load_dotenv()
 
 # just 4 steps: doc load, splitting, embedding (also for chatting purpose) and store in vector form in database (for data ingestion pipeline)
 from langchain_community.document_loaders import PyPDFLoader
@@ -39,8 +39,8 @@ def document_process(path):
 
     # embedding
     # embeddings = GoogleGenerativeAIEmbeddings(model="gemini-embedding-2-preview")
-    # embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
-    embeddings = HuggingFaceEmbeddings(model_name="./all-MiniLM-L6-v2") # offline version
+    embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+    # embeddings = HuggingFaceEmbeddings(model_name="./all-MiniLM-L6-v2") # offline version
 
     # vector stores
     vector_db = InMemoryVectorStore.from_documents(documents=docs, embedding=embeddings)
@@ -92,7 +92,7 @@ if not st.session_state.document_uploaded:
             document_process("./uploaded_document.pdf")
 
         st.markdown("Document Processed Successfully...")
-        sleep(2)
+        #sleep(2)
         st.rerun()
 
 
